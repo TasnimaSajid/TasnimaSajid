@@ -100,8 +100,8 @@ def main(folder):
     numbers = [(data["projects"], "public projects"), (data["contributions"], "contributions, past year")]
     wide = figure(72, 142, *numbers[0]) + figure(290, 142, *numbers[1]) + language_bars(data, 690, 66, 518)
     tall = figure(40, 110, *numbers[0]) + figure(260, 110, *numbers[1]) + language_bars(data, 40, 220, 560)
-    (folder / "stats.svg").write_text(panel(1280, 268, title, wide))
-    (folder / "stats-mobile.svg").write_text(panel(640, 406, title, tall))
+    (folder / "summary.svg").write_text(panel(1280, 268, title, wide))
+    (folder / "summary-mobile.svg").write_text(panel(640, 406, title, tall))
     print(title, data["languages"].most_common())
 
 
