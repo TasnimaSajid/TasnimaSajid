@@ -2,39 +2,28 @@
 
 Usage: GITHUB_TOKEN=... python3 stats.py OUTPUT_DIR
 
-  hero.svg, hero-mobile.svg            name and 3D contribution view
-  languages.svg, languages-mobile.svg  flipping language cards
-  game.svg                             space shooter played on the contribution graph
+  header.svg, header-mobile.svg  title and 3D contribution view
+  skills.svg, skills-mobile.svg  moving skill cards
+  project-*.svg                  project panels, from projects.py
+  game.svg                       space shooter played on the contribution graph
 
 Text is drawn as outlines from glyphs.json, so it looks the same on every device.
 """
 import json
 import math
 import os
-import re
 import sys
 import urllib.request
-from collections import Counter, defaultdict
+from collections import defaultdict
 from datetime import date
-from html import escape
 from pathlib import Path
+
+from draw import CREAM, INK, MOSS, MUTED, RAMP, ROSE, icon, shade, svg, text, text_width
+from projects import project_panels
 
 USER = "TasnimaSajid"
 EXTRA_REPOS = ["Loom-Dev-2026/LOOM"]  # projects that live outside the profile account
-HERE = Path(__file__).parent
-ICONS = HERE.parent.parent / "assets" / "icons"
-GLYPHS = json.loads((HERE / "glyphs.json").read_text())
-
-INK, PANEL, MOSS, ROSE, CREAM, MUTED = "#0A3323", "#0F4230", "#839958", "#D3968C", "#F7F4D5", "#B9C49A"
-RAMP = ["#174A36", "#54734A", "#839958", "#BFC98F", "#F7F4D5"]  # none, then low to high
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-# GitHub language name: (name on the card, icon file)
-CARDS = {
-    "C#": ("C#", "csharp"), "JavaScript": ("JavaScript", "javascript"), "Dart": ("Dart", "dart"),
-    "CSS": ("CSS", "css"), "C++": ("C++", "cpp"), "HTML": ("HTML", "html"), "C": ("C", "c"),
-    "TSQL": ("SQL", "sqlserver"),
-}
-SHORT_NAMES = {"Art-Gallery-Management-System": "Art Gallery"}
 
 
 # ---------------------------------------------------------------- data
@@ -59,11 +48,8 @@ def fetch():
         for r in repos
         if not r["fork"] and not r["private"] and r["name"].lower() != USER.lower()
     ]
-    languages = {}
-    for name in names + EXTRA_REPOS:
-        found = call(f"repos/{name}/languages")
-        if found:  # skip empty repositories
-            languages[name.split("/")[1]] = found
+    # empty repositories have no languages and are not counted
+    projects = sum(bool(call(f"repos/{name}/languages")) for name in names + EXTRA_REPOS)
     query = """query($login: String!) { user(login: $login) { contributionsCollection {
         contributionCalendar { totalContributions
           weeks { contributionDays { date weekday contributionCount contributionLevel } } } } } }"""
@@ -74,37 +60,7 @@ def fetch():
         for week, entry in enumerate(calendar["weeks"])
         for day in entry["contributionDays"]
     ]
-    return {"languages": languages, "days": days, "total": calendar["totalContributions"]}
-
-
-# ---------------------------------------------------------------- drawing helpers
-
-def text(x, y, string, font="sans", size=24, fill=CREAM, anchor="start", spacing=0):
-    glyphs, scale = GLYPHS[font], size / 1000
-    known = [glyphs.get(c, glyphs["?"]) for c in string]
-    width = sum(g[0] * scale + spacing for g in known) - spacing
-    x -= {"start": 0, "middle": width / 2, "end": width}[anchor]
-    out = []
-    for advance, outline in known:
-        if outline:
-            out.append(f'<path transform="translate({x:.1f},{y:.1f}) scale({scale:.4f})" d="{outline}"/>')
-        x += advance * scale + spacing
-    return f'<g fill="{fill}">{"".join(out)}</g>'
-
-
-def svg(width, height, title, body, css="", background=INK):
-    panel = f'<rect width="{width}" height="{height}" rx="14" fill="{background}"/>' if background else ""
-    return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
-        f'viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}">'
-        f"<title>{escape(title)}</title><style>{css}"
-        "@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>"
-        f"{panel}{body}</svg>"
-    )
-
-
-def shade(colour, factor):
-    return "#" + "".join(f"{round(int(colour[i:i + 2], 16) * factor):02X}" for i in (1, 3, 5))
+    return {"projects": projects, "days": days, "total": calendar["totalContributions"]}
 
 
 # ---------------------------------------------------------------- 3D contributions
@@ -152,74 +108,62 @@ def landscape(days, x0, y0, size, tallest, labels=True):
     return out
 
 
-HERO_CSS = ".t{animation:t 1.4s cubic-bezier(.2,.8,.3,1) backwards}@keyframes t{from{transform:scaleY(.02)}}"
+RISE_CSS = ".t{animation:t 1.4s cubic-bezier(.2,.8,.3,1) backwards}@keyframes t{from{transform:scaleY(.02)}}"
 
 
-def hero(data):
-    projects, total = len(data["languages"]), data["total"]
-    title = f"Tasnima Sajid, software developer and AI creative. {total} contributions in the past year, shown in 3D."
-    wide = text(64, 128, "Tasnima Sajid", "serif", 104, spacing=-1.5)
-    wide += text(68, 178, "Software developer and AI creative", size=27, fill=ROSE)
-    wide += landscape(data["days"], 84, 432, 20.4, 120)
-    for x, number, label in ((880, total, "contributions, past year"), (1130, projects, "projects")):
-        wide += text(x, 494, str(number), "serif", 58) + text(x + 1, 524, label, size=18, fill=MUTED)
-    tall = text(36, 104, "Tasnima Sajid", "serif", 90, spacing=-1.3)
-    tall += text(39, 152, "Software developer and AI creative", size=29, fill=ROSE)
+def header(data):
+    title = f"Software developer, AI creative. {data['total']} contributions in the past year, shown in 3D."
+    numbers = ((data["total"], "contributions, past year"), (data["projects"], "projects"))
+    wide = text(64, 122, "Software developer,", "serif", 80, spacing=-1)
+    wide += text(64 + text_width("Software developer, ", "serif", 80, -1), 122, "AI creative", "serif", 80, ROSE, spacing=-1)
+    wide += landscape(data["days"], 84, 408, 20.4, 120)
+    for x, (number, label) in zip((880, 1130), numbers):
+        wide += text(x, 470, str(number), "serif", 58) + text(x + 1, 500, label, size=18, fill=MUTED)
+    tall = text(36, 92, "Software developer,", "serif", 66, spacing=-0.8)
+    tall += text(36, 164, "AI creative", "serif", 66, ROSE, spacing=-0.8)
     tall += landscape(data["days"], 36, 378, 10.6, 90, labels=False)
-    for x, number, label in ((38, total, "contributions, past year"), (400, projects, "projects")):
+    for x, (number, label) in zip((38, 400), numbers):
         tall += text(x, 506, str(number), "serif", 60) + text(x + 1, 540, label, size=24, fill=MUTED)
-    return svg(1280, 564, title, wide, HERO_CSS), svg(640, 576, title, tall, HERO_CSS)
+    return svg(1280, 540, title, wide, RISE_CSS), svg(640, 576, title, tall, RISE_CSS)
 
 
-# ---------------------------------------------------------------- flipping language cards
+# ---------------------------------------------------------------- moving skill cards
 
-def icon(name, x, y, size):
-    """Embed an icon file, with its ids made unique to this image."""
-    source = (ICONS / f"{name}.svg").read_text()
-    source = re.sub(r"<\?xml.*?\?>", "", source, flags=re.S)
-    source = re.sub(r'\bid="([^"]+)"', rf'id="{name}-\1"', source)
-    source = re.sub(r"url\(#([^)]+)\)", rf"url(#{name}-\1)", source)
-    source = re.sub(r'href="#([^"]+)"', rf'href="#{name}-\1"', source)
-    head, rest = re.match(r"\s*<svg([^>]*)>(.*)", source, re.S).groups()
-    box = re.search(r'viewBox="([^"]+)"', head).group(1)
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="{box}" fill="none">{rest}'
+ROWS = [  # (name on the card, icon file); the first row moves left, the second moves right
+    [("C#", "csharp"), ("C", "c"), ("C++", "cpp"), ("Dart", "dart"), ("JavaScript", "javascript"),
+     ("SQL", "sqlserver"), ("HTML", "html"), ("CSS", "css")],
+    [(".NET", "dotnet"), ("Blazor", "blazor"), ("Flutter", "flutter"), ("Firebase", "firebase"), ("SQLite", "sqlite"),
+     ("Git", "git"), ("GitHub", "github"), ("Visual Studio", "visualstudio"), ("VS Code", "vscode"),
+     ("Figma", "figma"), ("Photoshop", "photoshop"), ("Canva", "canva")],
+]
 
 
-FLIP_CSS = """.f{animation:f 9s infinite}.b{animation:b 9s infinite;transform:scaleX(0)}
-@keyframes f{0%,44%{transform:none;animation-timing-function:ease-in}48%,96%{transform:scaleX(0) skewY(4deg);animation-timing-function:ease-out}100%{transform:none}}
-@keyframes b{0%,48%{transform:scaleX(0) skewY(-4deg);animation-timing-function:ease-out}52%,92%{transform:none;animation-timing-function:ease-in}96%,100%{transform:scaleX(0) skewY(-4deg)}}"""
-
-
-def language_cards(data, columns, width, height=210, gap=16):
-    totals, where = Counter(), defaultdict(Counter)
-    for repo, languages in data["languages"].items():
-        for language, size in languages.items():
-            totals[language] += size
-            where[language][SHORT_NAMES.get(repo, repo)] += size
-    everything = sum(totals.values()) or 1
-    chosen = [language for language, _ in totals.most_common() if language in CARDS]
-    card = (width - gap * (columns - 1)) / columns
-    out = ""
-    for i, language in enumerate(chosen):
-        name, icon_name = CARDS[language]
-        x, y = (i % columns) * (card + gap), 6 + (i // columns) * (height + gap)
-        middle, style = x + card / 2, f'style="transform-origin:{x + card / 2:.1f}px {y + height / 2}px;animation-delay:{i * 0.22:.2f}s"'
-        share = 100 * totals[language] / everything
-        label = f"{share:.0f}%" if share >= 1 else "<1%"
-        shape = f'x="{x + 1:.1f}" y="{y + 1}" width="{card - 2:.1f}" height="{height - 2}" rx="14"'
-        out += (
-            f'<g class="f" {style}><rect {shape} fill="{INK}" stroke="{MOSS}" stroke-opacity=".45" stroke-width="1.5"/>'
-            + icon(icon_name, round(middle - 40, 1), y + 38, 80)
-            + text(middle, y + 166, name, "bold", 27, anchor="middle") + "</g>"
-            f'<g class="b" {style}><rect {shape} fill="{CREAM}"/>'
-            + text(middle, y + 98, label, "serif", 66, INK, "middle")
-            + text(middle, y + 134, "of my code", size=20, fill="#4F6B3F", anchor="middle")
-            + text(middle, y + 172, "Mostly in " + where[language].most_common(1)[0][0], "bold", 20, "#8F4F45", "middle")
-            + "</g>"
-        )
-    rows = math.ceil(len(chosen) / columns)
-    title = "Languages: " + ", ".join(CARDS[language][0] for language in chosen) + "."
-    return svg(width, rows * (height + gap) - gap + 12, title, out, FLIP_CSS, background=None)
+def skill_cards(width, height, icon_size, size):
+    """Two rows of cards that glide in from one side and out of the other."""
+    gap, pad, css, defs, out = 16, 24, "", "", ""
+    for r, row in enumerate(ROWS):
+        x, y, cards = 0, r * (height + gap), ""
+        for name, icon_name in row:
+            card = round(pad * 2 + icon_size + 16 + text_width(name, "bold", size))
+            cards += (
+                f'<rect x="{x + 1}" y="{y + 1}" width="{card - 2}" height="{height - 2}" rx="14" fill="{INK}" stroke="{MOSS}" stroke-opacity=".45" stroke-width="1.5"/>'
+                + icon(icon_name, x + pad, y + (height - icon_size) / 2, icon_size)
+                + text(x + pad + icon_size + 16, y + height / 2 + size * 0.36, name, "bold", size)
+            )
+            x += card + gap
+        defs += f'<g id="row{r}">{cards}</g>'
+        copies = math.ceil(width / x) + 1
+        there, back = ("none", f"translateX(-{x}px)") if r == 0 else (f"translateX(-{x}px)", "none")
+        css += f".m{r}{{animation:m{r} {x / 42:.0f}s linear infinite}}@keyframes m{r}{{from{{transform:{there}}}to{{transform:{back}}}}}"
+        out += f'<g class="m{r}">' + "".join(f'<use href="#row{r}" x="{k * x}"/>' for k in range(copies)) + "</g>"
+    total = 2 * height + gap
+    defs += (
+        '<linearGradient id="fade"><stop stop-color="#000"/><stop offset=".09" stop-color="#fff"/>'
+        '<stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
+        f'<mask id="edges" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="{total}"><rect width="{width}" height="{total}" fill="url(#fade)"/></mask>'
+    )
+    title = "Skills: " + ", ".join(name for row in ROWS for name, _ in row) + "."
+    return svg(width, total, title, f'<defs>{defs}</defs><g mask="url(#edges)">{out}</g>', css, background=None)
 
 
 # ---------------------------------------------------------------- contribution game
@@ -312,18 +256,18 @@ def main(folder):
     data = fetch()
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    wide, tall = hero(data)
+    wide, tall = header(data)
     images = {
-        "hero.svg": wide,
-        "hero-mobile.svg": tall,
-        "languages.svg": language_cards(data, 4, 1280),
-        "languages-mobile.svg": language_cards(data, 2, 640),
+        "header.svg": wide,
+        "header-mobile.svg": tall,
+        "skills.svg": skill_cards(1280, 104, 56, 28),
+        "skills-mobile.svg": skill_cards(640, 104, 56, 30),
         "game.svg": game(data),
+        **project_panels(),
     }
     for name, image in images.items():
         (folder / name).write_text(image)
     print({name: len(image) for name, image in images.items()})
-    print(data["total"], [d for d in data["days"] if d[3]], json.dumps(data["languages"]))
 
 
 if __name__ == "__main__":
