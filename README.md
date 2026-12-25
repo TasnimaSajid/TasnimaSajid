@@ -1,69 +1,132 @@
 <div align="center">
 
-![Tasnima Sajid — Software Developer & AI Creative](banner.png)
-
-</div>
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/banner-mobile.svg">
+  <img src="assets/banner.svg" width="100%" alt="Tasnima Sajid, software developer and AI creative. Building intelligent systems and cinematic digital experiences.">
+</picture>
 
 <br>
 
-I'm **Tasnima Sajid** — a Computer Science student at Air University who builds **software systems** and directs **cinematic AI content**. Equally at home in a socket buffer and a colour grade: I ship full-stack platforms, systems-level tools, and cross-platform apps, and I craft AI-generated video and brand experiences on the side.
+<a href="https://tasnimasajid.netlify.app/"><img src="assets/btn-portfolio.svg" height="36" alt="Portfolio"></a>
+<a href="https://tasnimasajid.netlify.app/assets/resume.pdf"><img src="assets/btn-resume.svg" height="36" alt="Résumé (PDF)"></a>
+<a href="https://www.linkedin.com/in/tasnima-sajid-b37563421/"><img src="assets/btn-linkedin.svg" height="36" alt="LinkedIn"></a>
+<a href="mailto:tasnimasajid05@gmail.com"><img src="assets/btn-email.svg" height="36" alt="Email"></a>
 
-- 🧩 Currently a **Web Development Intern** at Merik Solutions
-- 🎓 **BS Computer Science**, Air University (Islamabad) — expected 2028
-- 🌱 Deepening **Blazor / .NET**, distributed systems, and AI-native product design
-- 🎬 Also a **content creator** — generative video, prompt design, art direction
+</div>
 
----
+### About
 
-### 🛠️ Tech Stack
+I'm a Computer Science student at Air University, Islamabad. I build **software systems**, from raw-socket servers in C to full-stack web platforms in .NET, and I direct **cinematic AI content**: generative video, prompt design and art direction.
 
-**Languages**
+I'm currently going deeper into Blazor and .NET, distributed systems, and AI-native product design. **I'm open to internships, freelance work and collaborations.**
 
-![C](https://img.shields.io/badge/C-105666?style=flat-square&logo=c&logoColor=F7F4D5)
-![C++](https://img.shields.io/badge/C++-105666?style=flat-square&logo=cplusplus&logoColor=F7F4D5)
-![C#](https://img.shields.io/badge/C%23-105666?style=flat-square&logo=csharp&logoColor=F7F4D5)
-![Dart](https://img.shields.io/badge/Dart-105666?style=flat-square&logo=dart&logoColor=F7F4D5)
-![SQL](https://img.shields.io/badge/SQL-105666?style=flat-square&logo=mysql&logoColor=F7F4D5)
-![JavaScript](https://img.shields.io/badge/JavaScript-105666?style=flat-square&logo=javascript&logoColor=F7F4D5)
-![HTML](https://img.shields.io/badge/HTML-105666?style=flat-square&logo=html5&logoColor=F7F4D5)
-![CSS](https://img.shields.io/badge/CSS-105666?style=flat-square&logo=css3&logoColor=F7F4D5)
+### Featured projects
 
-**Frameworks & Tools**
+Select a card to open the project. The ColorBridge card starts the game in your browser.
 
-![.NET](https://img.shields.io/badge/.NET-839958?style=flat-square&logo=dotnet&logoColor=0A3323)
-![Blazor](https://img.shields.io/badge/Blazor-839958?style=flat-square&logo=blazor&logoColor=0A3323)
-![Flutter](https://img.shields.io/badge/Flutter-839958?style=flat-square&logo=flutter&logoColor=0A3323)
-![Firebase](https://img.shields.io/badge/Firebase-839958?style=flat-square&logo=firebase&logoColor=0A3323)
-![Git](https://img.shields.io/badge/Git-839958?style=flat-square&logo=git&logoColor=0A3323)
-![Visual Studio](https://img.shields.io/badge/Visual_Studio-839958?style=flat-square&logo=visualstudio&logoColor=0A3323)
+<div align="center">
 
-**Design & Creative**
+<a href="https://github.com/Loom-Dev-2026/LOOM"><img src="assets/card-loom.svg" width="410" alt="LOOM: draw a program as a node graph, run it live, export real C#. Built with C#, .NET 8 and Blazor."></a>
+<a href="https://github.com/TasnimaSajid/LoadForge"><img src="assets/card-loadforge.svg" width="410" alt="LoadForge: a TCP load balancer in C that routes around slow and failed servers. Built with POSIX sockets and pthreads."></a>
+<a href="https://github.com/TasnimaSajid/PromptQ"><img src="assets/card-promptq.svg" width="410" alt="PromptQ: type any topic and Gemini writes a quiz, then explains the answers. Built with Flutter, Firebase and Gemini."></a>
+<a href="https://github.com/TasnimaSajid/Hydra"><img src="assets/card-hydra.svg" width="410" alt="Hydra: file encryption, steganography and port scanning in one terminal. Built with C++17, OpenSSL and SQLite."></a>
+<a href="https://github.com/TasnimaSajid/DROS"><img src="assets/card-dros.svg" width="410" alt="DROS: ranks disasters, then sends the nearest help by the fastest open road. Built with C++, SFML and Dijkstra."></a>
+<a href="https://tasnimasajid.github.io/ColorBridge/"><img src="assets/card-colorbridge.svg" width="410" alt="ColorBridge: a one-touch browser game. Hold to grow a bridge, release to drop it. Built with vanilla JavaScript, Canvas and Web Audio."></a>
 
-![UI/UX](https://img.shields.io/badge/UI%2FUX-D3968C?style=flat-square&logo=figma&logoColor=0A3323)
-![Canva](https://img.shields.io/badge/Canva-D3968C?style=flat-square&logo=canva&logoColor=0A3323)
-![CapCut](https://img.shields.io/badge/CapCut-D3968C?style=flat-square&logo=capcut&logoColor=0A3323)
-![Prompt Design](https://img.shields.io/badge/Prompt_Design-D3968C?style=flat-square&logo=openai&logoColor=0A3323)
-![Generative Video](https://img.shields.io/badge/Generative_Video-D3968C?style=flat-square&logo=runway&logoColor=0A3323)
+</div>
 
----
+### How they work
 
-### 🚀 Featured Projects
+Open a project to see what is inside it.
 
-| Project | What it is | Stack | Links |
-|---|---|---|---|
-| **LOOM** | Visual programming platform — build node graphs, compile to real C# | `C#` `.NET` `Blazor` | [Live](https://loom.runasp.net/) · [Repo](https://github.com/Loom-Dev-2026/LOOM) |
-| **PromptQ** | AI-native mobile app for prompt workflows & management | `Flutter` `Firebase` | [Repo](https://github.com/TasnimaSajid/PromptQ) |
-| **LoadForge** | Multi-threaded TCP load balancer, built from raw sockets | `C` `Systems` | [Repo](https://github.com/TasnimaSajid/LoadForge) |
-| **Hydra** | Information-security toolkit — cryptography & hardening | `C++` | [Repo](https://github.com/TasnimaSajid/Hydra) |
-| **DROS** | Disaster Response Optimization System | `Algorithms` | [Repo](https://github.com/TasnimaSajid/DROS) |
-| **Art Gallery MS** | Relational database system for gallery operations | `SQL Server` | [Repo](https://github.com/TasnimaSajid/Art-Gallery-Management-System) |
+<details>
+<summary><b>LOOM</b>: visual programming platform that exports C#</summary>
 
----
+- Drag nodes onto a canvas and wire their typed ports together. Invalid connections are rejected.
+- The engine runs the graph in dependency order and shows each node's result as it finishes.
+- Any graph can be exported as readable, runnable C#.
+- Built with Ali Tahir for our Visual Programming course.
 
-### 🤝 Connect
+[Try it live](https://loom.runasp.net/) · [Code](https://github.com/Loom-Dev-2026/LOOM)
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A3323?style=for-the-badge&logo=linkedin&logoColor=D3968C)](https://www.linkedin.com/in/tasnima-sajid-b37563421/)
-[![Email](https://img.shields.io/badge/Email-0A3323?style=for-the-badge&logo=gmail&logoColor=D3968C)](mailto:tasnimasajid05@gmail.com)
-[![Portfolio](https://img.shields.io/badge/Portfolio-0A3323?style=for-the-badge&logo=googlechrome&logoColor=D3968C)](https://tasnimasajid.netlify.app/)
+</details>
 
-<sub>Islamabad, Pakistan · Developer & AI Creative</sub>
+<details>
+<summary><b>LoadForge</b>: adaptive TCP load balancer, written from scratch in C</summary>
+
+- Picks a server using softmax weights over two moving averages, one for network latency and one for processing time.
+- A circuit breaker takes failing servers out of rotation and probes them again after 30 seconds.
+- A watchdog restarts crashed servers within about 3 seconds.
+- An 8-thread worker pool handles requests, and a live terminal dashboard shows what it is doing.
+
+[Code](https://github.com/TasnimaSajid/LoadForge)
+
+</details>
+
+<details>
+<summary><b>PromptQ</b>: AI quiz app for mobile</summary>
+
+- Gemini writes multiple-choice questions on any topic, with a choice of difficulty and 5 to 20 questions.
+- Optional timer, score summary, and a review that explains each answer.
+- Accounts, quiz history and stats are stored with Firebase Auth and Cloud Firestore.
+
+[Code](https://github.com/TasnimaSajid/PromptQ)
+
+</details>
+
+<details>
+<summary><b>Hydra</b>: educational security toolkit with a terminal interface</summary>
+
+- Encrypts any file with AES-256-GCM, using PBKDF2 key derivation and a fresh salt and IV per file.
+- Hides data inside PNG images by rewriting the least significant bit of each colour channel.
+- Includes a port scanner limited to private IP addresses, and a password-cracking demo for authorized testing.
+
+[Code](https://github.com/TasnimaSajid/Hydra)
+
+</details>
+
+<details>
+<summary><b>DROS</b>: disaster response planner for northern Pakistan</summary>
+
+- A max-heap ranks incoming disasters by severity, then urgency.
+- Dijkstra's algorithm finds the fastest route across a road network of 16 locations.
+- Blocking a road updates every route straight away.
+
+[Code](https://github.com/TasnimaSajid/DROS)
+
+</details>
+
+<details>
+<summary><b>ColorBridge</b>: one-touch browser game with no dependencies</summary>
+
+- 20 levels plus an endless mode, with unlockable characters and themes.
+- All art, animation, music and sound effects are generated in code, with no image or audio files.
+
+[Play it](https://tasnimasajid.github.io/ColorBridge/) · [Code](https://github.com/TasnimaSajid/ColorBridge)
+
+</details>
+
+<details>
+<summary><b>Art Gallery Management System</b>: SQL Server database</summary>
+
+- 17 tables in third normal form, covering artists, artwork, exhibitions, auctions, bids and visitor bookings.
+- Constraints enforce the business rules, and stored procedures handle bookings, bids and sales reports.
+
+[Code](https://github.com/TasnimaSajid/Art-Gallery-Management-System)
+
+</details>
+
+### Tech stack
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
+  <img src="assets/stack.svg" width="100%" alt="Languages: C, C++, C#, Dart, SQL, JavaScript, HTML, CSS. Frameworks and tools: .NET, Blazor, Flutter, Firebase, Git, Visual Studio. Design and creative: UI/UX, Canva, CapCut, prompt design, generative video.">
+</picture>
+
+### Experience and education
+
+| When | Role | Where |
+|---|---|---|
+| Jul 2026 – Aug 2026 | Web Development Intern | Merik Solutions, Islamabad |
+| Jan 2026 – May 2026 | Content Creator and Social Media Intern | Tavaazo |
+| Expected 2028 | BS Computer Science | Air University, Islamabad |
