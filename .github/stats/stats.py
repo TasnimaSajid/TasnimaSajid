@@ -45,12 +45,13 @@ def fetch():
         languages.update(found)
         projects += bool(found)  # empty repositories do not count
     query = """query($login: String!) { user(login: $login) { contributionsCollection {
-        contributionCalendar { totalContributions } } } }"""
+        totalCommitContributions contributionCalendar { totalContributions } } } }"""
     result = call("graphql", {"query": query, "variables": {"login": USER}})
-    calendar = result["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+    activity = result["data"]["user"]["contributionsCollection"]
     return {
         "projects": projects,
-        "contributions": calendar["totalContributions"],
+        "contributions": activity["contributionCalendar"]["totalContributions"],
+        "commits": activity["totalCommitContributions"],
         "languages": languages,
     }
 
@@ -68,41 +69,55 @@ def text(x, y, string, font="sans", size=24, fill=CREAM, anchor="start", spacing
     return f'<g fill="{fill}">{"".join(out)}</g>'
 
 
-def figure(x, y, number, label):
-    return text(x, y, str(number), "serif", 76) + text(x + 2, y + 38, label, size=22, fill=MUTED)
+def numbers(data):
+    rows = [
+        ("Contributions, past year", data["contributions"]),
+        ("Commits, past year", data["commits"]),
+        ("Public projects", data["projects"]),
+        ("Languages", len(significant(data))),
+    ]
+    out = text(44, 62, "GitHub stats", "bold", 30, ROSE)
+    for i, (label, value) in enumerate(rows):
+        y = 128 + i * 62
+        out += text(44, y, label, size=27) + text(776, y, str(value), "bold", 32, anchor="end")
+        if i < len(rows) - 1:
+            out += f'<path d="M44 {y + 23}H776" stroke="{MOSS}" stroke-opacity=".3" stroke-width="1.5"/>'
+    return out
 
 
-def language_bars(data, x, y, width):
+def significant(data):
+    """Languages that make up at least 1% of the code."""
+    total = sum(data["languages"].values())
+    return [name for name, size in data["languages"].items() if size >= total / 100]
+
+
+def language_bars(data):
     total = sum(data["languages"].values()) or 1
     top = data["languages"].most_common(TOP_LANGUAGES)
     peak = top[0][1] if top else 1
-    out, track = "", width - 210
+    out = text(44, 62, "Most used languages", "bold", 30, ROSE)
     for i, (name, size) in enumerate(top):
-        line = y + i * 36
-        out += text(x, line, name, size=22)
-        out += f'<rect x="{x + 130}" y="{line - 10}" width="{track * size / peak:.1f}" height="4" rx="2" fill="{MOSS}"/>'
-        out += text(x + width, line, f"{100 * size / total:.0f}%", size=22, fill=MUTED, anchor="end")
+        y = 122 + i * 48
+        out += text(44, y, name, size=27)
+        out += f'<rect x="210" y="{y - 15}" width="{460 * size / peak:.1f}" height="12" rx="4" fill="{MOSS}"/>'
+        out += text(776, y, f"{100 * size / total:.0f}%", size=27, fill=MUTED, anchor="end")
     return out
 
 
 def panel(width, height, title, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}">
 <title>{escape(title)}</title>
-<rect width="{width}" height="{height}" rx="8" fill="{INK}"/>
+<rect width="{width}" height="{height}" rx="16" fill="{INK}"/>
 {body}</svg>'''
 
 
 def main(folder):
     data = fetch()
-    title = f'{data["projects"]} public projects and {data["contributions"]} contributions in the past year.'
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    numbers = [(data["projects"], "public projects"), (data["contributions"], "contributions, past year")]
-    wide = figure(72, 142, *numbers[0]) + figure(290, 142, *numbers[1]) + language_bars(data, 690, 66, 518)
-    tall = figure(40, 110, *numbers[0]) + figure(260, 110, *numbers[1]) + language_bars(data, 40, 220, 560)
-    (folder / "summary.svg").write_text(panel(1280, 268, title, wide))
-    (folder / "summary-mobile.svg").write_text(panel(640, 406, title, tall))
-    print(title, data["languages"].most_common())
+    (folder / "card-stats.svg").write_text(panel(820, 350, "GitHub stats", numbers(data)))
+    (folder / "card-languages.svg").write_text(panel(820, 350, "Most used languages", language_bars(data)))
+    print({key: data[key] for key in ("projects", "contributions", "commits")}, data["languages"].most_common())
 
 
 if __name__ == "__main__":
