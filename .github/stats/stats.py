@@ -2,10 +2,9 @@
 
 Usage: GITHUB_TOKEN=... python3 stats.py OUTPUT_DIR
 
-  header.svg, header-mobile.svg  title and 3D contribution view
-  skills.svg, skills-mobile.svg  moving skill cards
-  project-*.svg                  project panels, from projects.py
-  game.svg                       space shooter played on the contribution graph
+  contributions.svg, contributions-mobile.svg  title and 3D contribution view
+  cards.svg, cards-mobile.svg  moving skill cards
+  defender.svg                       space shooter played on the contribution graph
 
 Text is drawn as outlines from glyphs.json, so it looks the same on every device.
 """
@@ -18,8 +17,7 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
-from draw import CREAM, INK, MOSS, MUTED, RAMP, ROSE, icon, shade, svg, text, text_width
-from projects import project_panels
+from draw import EDGE, INK, MUTED, RAMP, ROSE, ROSE_TEXT, WHITE, icon, shade, svg, text, text_width
 
 USER = "TasnimaSajid"
 EXTRA_REPOS = ["Loom-Dev-2026/LOOM"]  # projects that live outside the profile account
@@ -115,12 +113,12 @@ def header(data):
     title = f"Software developer, AI creative. {data['total']} contributions in the past year, shown in 3D."
     numbers = ((data["total"], "contributions, past year"), (data["projects"], "projects"))
     wide = text(64, 122, "Software developer,", "serif", 80, spacing=-1)
-    wide += text(64 + text_width("Software developer, ", "serif", 80, -1), 122, "AI creative", "serif", 80, ROSE, spacing=-1)
+    wide += text(64 + text_width("Software developer, ", "serif", 80, -1), 122, "AI creative", "serif", 80, ROSE_TEXT, spacing=-1)
     wide += landscape(data["days"], 84, 408, 20.4, 120)
     for x, (number, label) in zip((880, 1130), numbers):
         wide += text(x, 470, str(number), "serif", 58) + text(x + 1, 500, label, size=18, fill=MUTED)
     tall = text(36, 92, "Software developer,", "serif", 66, spacing=-0.8)
-    tall += text(36, 164, "AI creative", "serif", 66, ROSE, spacing=-0.8)
+    tall += text(36, 164, "AI creative", "serif", 66, ROSE_TEXT, spacing=-0.8)
     tall += landscape(data["days"], 36, 378, 10.6, 90, labels=False)
     for x, (number, label) in zip((38, 400), numbers):
         tall += text(x, 506, str(number), "serif", 60) + text(x + 1, 540, label, size=24, fill=MUTED)
@@ -142,11 +140,11 @@ def skill_cards(width, height, icon_size, size):
     """Two rows of cards that glide in from one side and out of the other."""
     gap, pad, css, defs, out = 16, 24, "", "", ""
     for r, row in enumerate(ROWS):
-        x, y, cards = 0, r * (height + gap), ""
+        x, y, cards = 0, 26 + r * (height + gap), ""
         for name, icon_name in row:
             card = round(pad * 2 + icon_size + 16 + text_width(name, "bold", size))
             cards += (
-                f'<rect x="{x + 1}" y="{y + 1}" width="{card - 2}" height="{height - 2}" rx="14" fill="{INK}" stroke="{MOSS}" stroke-opacity=".45" stroke-width="1.5"/>'
+                f'<rect x="{x + 1}" y="{y + 1}" width="{card - 2}" height="{height - 2}" rx="14" fill="{WHITE}" stroke="{EDGE}" stroke-width="2"/>'
                 + icon(icon_name, x + pad, y + (height - icon_size) / 2, icon_size)
                 + text(x + pad + icon_size + 16, y + height / 2 + size * 0.36, name, "bold", size)
             )
@@ -156,14 +154,14 @@ def skill_cards(width, height, icon_size, size):
         there, back = ("none", f"translateX(-{x}px)") if r == 0 else (f"translateX(-{x}px)", "none")
         css += f".m{r}{{animation:m{r} {x / 42:.0f}s linear infinite}}@keyframes m{r}{{from{{transform:{there}}}to{{transform:{back}}}}}"
         out += f'<g class="m{r}">' + "".join(f'<use href="#row{r}" x="{k * x}"/>' for k in range(copies)) + "</g>"
-    total = 2 * height + gap
+    total = 2 * height + gap + 52
     defs += (
         '<linearGradient id="fade"><stop stop-color="#000"/><stop offset=".09" stop-color="#fff"/>'
         '<stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>'
-        f'<mask id="edges" maskUnits="userSpaceOnUse" x="0" y="0" width="{width}" height="{total}"><rect width="{width}" height="{total}" fill="url(#fade)"/></mask>'
+        f'<mask id="edges" maskUnits="userSpaceOnUse" x="4" y="0" width="{width - 8}" height="{total}"><rect x="4" width="{width - 8}" height="{total}" fill="url(#fade)"/></mask>'
     )
     title = "Skills: " + ", ".join(name for row in ROWS for name, _ in row) + "."
-    return svg(width, total, title, f'<defs>{defs}</defs><g mask="url(#edges)">{out}</g>', css, background=None)
+    return svg(width, total, title, f'<defs>{defs}</defs><g mask="url(#edges)">{out}</g>', css)
 
 
 # ---------------------------------------------------------------- contribution game
@@ -245,7 +243,7 @@ def game(data):
     css.append(f".ship{{animation-name:ship;animation-timing-function:ease-in-out}}@keyframes ship{{{frames}}}")
     x = centre(26)
     out += (
-        f'<g class="ship"><path d="M{x} {ground - 6}l5 12 13 9v7l-13-3h-10l-13 3v-7l13-9z" fill="{CREAM}"/>'
+        f'<g class="ship"><path d="M{x} {ground - 6}l5 12 13 9v7l-13-3h-10l-13 3v-7l13-9z" fill="{INK}"/>'
         f'<path d="M{x - 3} {ground + 21}h6l-3 9z" fill="{ROSE}"/></g>'
     )
     title = f"Animated space shooter played on the contribution graph. Final score: {data['total']} contributions."
@@ -258,12 +256,11 @@ def main(folder):
     folder.mkdir(parents=True, exist_ok=True)
     wide, tall = header(data)
     images = {
-        "header.svg": wide,
-        "header-mobile.svg": tall,
-        "skills.svg": skill_cards(1280, 104, 56, 28),
-        "skills-mobile.svg": skill_cards(640, 104, 56, 30),
-        "game.svg": game(data),
-        **project_panels(),
+        "contributions.svg": wide,
+        "contributions-mobile.svg": tall,
+        "cards.svg": skill_cards(1280, 104, 56, 28),
+        "cards-mobile.svg": skill_cards(640, 104, 56, 30),
+        "defender.svg": game(data),
     }
     for name, image in images.items():
         (folder / name).write_text(image)

@@ -8,8 +8,10 @@ HERE = Path(__file__).parent
 ICONS = HERE.parent.parent / "assets" / "icons"
 GLYPHS = json.loads((HERE / "glyphs.json").read_text())
 
-INK, MOSS, ROSE, CREAM, MUTED = "#0A3323", "#839958", "#D3968C", "#F7F4D5", "#B9C49A"
-RAMP = ["#174A36", "#54734A", "#839958", "#BFC98F", "#F7F4D5"]  # none, then low to high
+WHITE, EDGE = "#FFFFFF", "#D9E0CC"  # panel and its outline
+INK, MUTED, MOSS = "#0A3323", "#5C6B57", "#839958"
+ROSE, ROSE_TEXT = "#D3968C", "#BC776B"  # the darker rose keeps text readable on white
+RAMP = ["#EAEEE1", "#C3CFA6", "#9DB075", "#5E7F4B", "#0A3323"]  # none, then low to high
 
 
 def text_width(string, font="sans", size=24, spacing=0):
@@ -17,7 +19,7 @@ def text_width(string, font="sans", size=24, spacing=0):
     return sum(glyphs.get(c, glyphs["?"])[0] * size / 1000 + spacing for c in string)
 
 
-def text(x, y, string, font="sans", size=24, fill=CREAM, anchor="start", spacing=0):
+def text(x, y, string, font="sans", size=24, fill=INK, anchor="start", spacing=0):
     glyphs, scale = GLYPHS[font], size / 1000
     known = [glyphs.get(c, glyphs["?"]) for c in string]
     width = sum(g[0] * scale + spacing for g in known) - spacing
@@ -30,8 +32,8 @@ def text(x, y, string, font="sans", size=24, fill=CREAM, anchor="start", spacing
     return f'<g fill="{fill}">{"".join(out)}</g>'
 
 
-def svg(width, height, title, body, css="", background=INK):
-    panel = f'<rect width="{width}" height="{height}" rx="14" fill="{background}"/>' if background else ""
+def svg(width, height, title, body, css="", background=WHITE):
+    panel = f'<rect x="1" y="1" width="{width - 2}" height="{height - 2}" rx="14" fill="{background}" stroke="{EDGE}" stroke-width="2"/>' if background else ""
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}">'
