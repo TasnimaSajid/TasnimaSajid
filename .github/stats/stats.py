@@ -87,7 +87,7 @@ def activity(data, x, y, width):
         centre = x + step * (i + 0.5)
         if count:
             bar = max(6, height * count / peak)
-            out += f'<rect class="v" x="{centre - 11:.1f}" y="{base - bar:.1f}" width="22" height="{bar:.1f}" rx="4" fill="{ROSE}"/>'
+            out += f'<rect x="{centre - 11:.1f}" y="{base - bar:.1f}" width="22" height="{bar:.1f}" rx="4" fill="{ROSE}"/>'
             out += text(centre, round(base - bar - 8), str(count), "mono", 18, anchor="middle")
         label = date(int(month[:4]), int(month[5:]), 1).strftime("%b")
         out += text(centre, base + 26, label, "mono", 18, MUTED, "middle")
@@ -103,7 +103,7 @@ def language_bars(data, x, y, width):
     for i, (name, size) in enumerate(rows):
         top_edge = y + 36 + i * 28
         out += text(x, top_edge + 16, name, size=21)
-        out += f'<rect class="h" x="{x + 140}" y="{top_edge + 2}" width="{max(4, track * size / peak):.1f}" height="14" rx="4" fill="{MOSS}"/>'
+        out += f'<rect x="{x + 140}" y="{top_edge + 2}" width="{max(4, track * size / peak):.1f}" height="14" rx="4" fill="{MOSS}"/>'
         out += text(x + width, top_edge + 16, f"{100 * size / total:.0f}%", "mono", 21, anchor="end")
     return out
 
@@ -111,9 +111,6 @@ def language_bars(data, x, y, width):
 def panel(width, height, title, body):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{escape(title)}">
 <title>{escape(title)}</title>
-<style>.h,.v{{transform-box:fill-box;animation:h 1s ease-out}}.h{{transform-origin:left}}.v{{transform-origin:bottom;animation-name:v}}
-@keyframes h{{from{{transform:scaleX(0)}}}}@keyframes v{{from{{transform:scaleY(0)}}}}
-@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}</style>
 <defs><radialGradient id="a" cx=".1" cy=".2" r=".6"><stop stop-color="{MOSS}" stop-opacity=".24"/><stop offset="1" stop-color="{MOSS}" stop-opacity="0"/></radialGradient>
 <radialGradient id="b" cx=".92" cy=".75" r=".6"><stop stop-color="{ROSE}" stop-opacity=".2"/><stop offset="1" stop-color="{ROSE}" stop-opacity="0"/></radialGradient></defs>
 <rect width="{width}" height="{height}" rx="14" fill="{INK}"/><rect width="{width}" height="{height}" rx="14" fill="url(#a)"/><rect width="{width}" height="{height}" rx="14" fill="url(#b)"/>

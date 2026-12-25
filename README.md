@@ -14,11 +14,18 @@
 
 </div>
 
-### About
+### About me
 
 I'm a Computer Science student at Air University, Islamabad. I build **software systems**, from raw-socket servers in C to full-stack web platforms in .NET, and I direct **cinematic AI content**: generative video, prompt design and art direction.
 
-I'm currently going deeper into Blazor and .NET, distributed systems, and AI-native product design. **I'm open to internships, freelance work and collaborations.**
+**I'm open to internships, freelance work and collaborations.**
+
+### Technical skills
+
+<picture>
+  <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
+  <img src="assets/stack.svg" width="100%" alt="Technical skills. Languages: C, C++, C#, Dart, JavaScript, HTML, CSS. Frameworks: .NET, Blazor, Flutter. Data and cloud: SQL Server, SQLite, Firebase. Tools: Git, GitHub, Visual Studio, VS Code. Systems: Socket programming, Multithreading, TCP/IP, VLANs. Design: Figma, Canva, Photoshop, CapCut, Prompt design.">
+</picture>
 
 ### Featured projects
 
@@ -35,9 +42,7 @@ Select a card to open the project. The ColorBridge card starts the game in your 
 
 </div>
 
-### How they work
-
-Open a project to see what is inside it.
+Open a project below to see how it works.
 
 <details>
 <summary><b>LOOM</b>: visual programming platform that exports C#</summary>
@@ -116,11 +121,17 @@ Open a project to see what is inside it.
 
 </details>
 
-### Tech stack
+### Currently learning
+
+- **Blazor and .NET:** building larger interactive web apps
+- **Distributed systems:** routing, health checks and recovering from failures
+- **AI-native product design:** apps with a language model at their core
+
+### GitHub statistics
 
 <picture>
-  <source media="(max-width: 600px)" srcset="assets/stack-mobile.svg">
-  <img src="assets/stack.svg" width="100%" alt="Languages: C, C++, C#, Dart, SQL, JavaScript, HTML, CSS. Frameworks and tools: .NET, Blazor, Flutter, Firebase, Git, Visual Studio. Design and creative: UI/UX, Canva, CapCut, prompt design, generative video.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/stats-mobile.svg">
+  <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/stats.svg" width="100%" alt="Number of public projects, contributions per month over the past year, and languages by code size. Updated daily.">
 </picture>
 
 ### Experience and education
@@ -130,3 +141,13 @@ Open a project to see what is inside it.
 | Jul 2026 – Aug 2026 | Web Development Intern | Merik Solutions, Islamabad |
 | Jan 2026 – May 2026 | Content Creator and Social Media Intern | Tavaazo |
 | Expected 2028 | BS Computer Science | Air University, Islamabad |
+
+### Achievements
+
+- Shipped **LOOM** as a [live web app](https://loom.runasp.net/) that turns node graphs into C#.
+- Built **LoadForge**'s routing, circuit breaker and health checks from scratch in C, with a two-VLAN network design validated in Cisco Packet Tracer.
+- Released **ColorBridge** as a [playable browser game](https://tasnimasajid.github.io/ColorBridge/) with no libraries, image files or audio files.
+
+### Connect with me
+
+[LinkedIn](https://www.linkedin.com/in/tasnima-sajid-b37563421/) · [Email](mailto:tasnimasajid05@gmail.com) · [Portfolio](https://tasnimasajid.netlify.app/) · [Résumé](https://tasnimasajid.netlify.app/assets/resume.pdf)
