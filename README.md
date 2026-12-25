@@ -71,7 +71,7 @@ A 17-table relational database for artists, exhibitions, auctions and bookings.<
 
 <p>
 <picture>
-  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/stats-mobile.svg">
-  <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/stats.svg" width="100%" alt="Number of public projects, contributions in the past year, and top languages by code size. Updated daily.">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/summary-mobile.svg">
+  <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/summary.svg" width="100%" alt="Number of public projects, contributions in the past year, and top languages by code size. Updated daily.">
 </picture>
 </p>
