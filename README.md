@@ -1,7 +1,7 @@
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/hero-mobile.svg">
-    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/hero.svg" width="100%" alt="Tasnima Sajid, software developer and AI creative, above a 3D view of the past year's GitHub contributions. Updated daily.">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/header-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/header.svg" width="100%" alt="Software developer, AI creative, above a 3D view of the past year's GitHub contributions. Updated daily.">
   </picture>
 </p>
 
@@ -16,52 +16,77 @@ I'm a Computer Science student at Air University, Islamabad. I build web platfor
 
 I'm currently learning more about Blazor and .NET, distributed systems, and AI-native product design. I'm open to internships, freelance work and collaborations.
 
-### Languages
+### Skills
 
 <p>
   <picture>
-    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/languages-mobile.svg">
-    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/languages.svg" width="100%" alt="Flipping cards for C#, JavaScript, Dart, CSS, C++, HTML, C and SQL. Each back shows the share of my code and the project that uses it most.">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/skills-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/skills.svg" width="100%" alt="Moving cards: C#, C, C++, Dart, JavaScript, SQL, HTML, CSS, .NET, Blazor, Flutter, Firebase, SQLite, Git, GitHub, Visual Studio, VS Code, Figma, Photoshop, Canva.">
   </picture>
 </p>
 
-**Frameworks and data:** .NET, Blazor, Flutter, Firebase, SQL Server, SQLite<br>
-**Tools and design:** Git, GitHub, Visual Studio, VS Code, Figma, Photoshop, Canva
-
 ### Projects
 
-**[LOOM](https://github.com/Loom-Dev-2026/LOOM)** &nbsp;·&nbsp; [Try it live](https://loom.runasp.net/)<br>
-A visual programming platform. Draw a program as a node graph, run it in the browser, and export it as C#. Built with Ali Tahir.<br>
-<sub>C#, .NET 8, Blazor</sub>
+<p align="center">
+  <a href="https://github.com/Loom-Dev-2026/LOOM"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-loom-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-loom.svg" width="100%" alt="LOOM. Draw a program as a node graph, run it in the browser, and export it as C#. C#, .NET 8, Blazor.">
+  </picture></a>
+  <br><a href="https://loom.runasp.net/">Try it live</a> &nbsp;·&nbsp; <a href="https://github.com/Loom-Dev-2026/LOOM">Code</a> &nbsp;·&nbsp; built with Ali Tahir
+</p>
 
-**[LoadForge](https://github.com/TasnimaSajid/LoadForge)**<br>
-A TCP load balancer written from scratch, with adaptive routing, a circuit breaker and automatic recovery of crashed servers.<br>
-<sub>C, POSIX sockets, pthreads</sub>
+<p align="center">
+  <a href="https://github.com/TasnimaSajid/LoadForge"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-loadforge-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-loadforge.svg" width="100%" alt="LoadForge. A TCP load balancer from scratch that routes around slow and failed servers. C, POSIX sockets, pthreads.">
+  </picture></a>
+  <br><a href="https://github.com/TasnimaSajid/LoadForge">Code</a>
+</p>
 
-**[PromptQ](https://github.com/TasnimaSajid/PromptQ)**<br>
-A mobile app that turns any topic into a quiz, then explains each answer.<br>
-<sub>Flutter, Firebase, Gemini</sub>
+<p align="center">
+  <a href="https://github.com/TasnimaSajid/PromptQ"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-promptq-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-promptq.svg" width="100%" alt="PromptQ. Turns any topic into a quiz, then explains each answer. Flutter, Firebase, Gemini.">
+  </picture></a>
+  <br><a href="https://github.com/TasnimaSajid/PromptQ">Code</a>
+</p>
 
-**[Hydra](https://github.com/TasnimaSajid/Hydra)**<br>
-An educational security toolkit with AES-256 file encryption, image steganography and a port scanner limited to private networks.<br>
-<sub>C++17, OpenSSL, SQLite</sub>
+<p align="center">
+  <a href="https://github.com/TasnimaSajid/Hydra"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-hydra-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-hydra.svg" width="100%" alt="Hydra. File encryption, image steganography and port scanning in one toolkit. C++17, OpenSSL, SQLite.">
+  </picture></a>
+  <br><a href="https://github.com/TasnimaSajid/Hydra">Code</a>
+</p>
 
-**[ColorBridge](https://github.com/TasnimaSajid/ColorBridge)** &nbsp;·&nbsp; [Play it](https://tasnimasajid.github.io/ColorBridge/)<br>
-A one-touch browser game with all of its art and sound generated in code.<br>
-<sub>JavaScript, Canvas, Web Audio</sub>
+<p align="center">
+  <a href="https://tasnimasajid.github.io/ColorBridge/"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-colorbridge-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-colorbridge.svg" width="100%" alt="ColorBridge. A one-touch browser game with all of its art and sound made in code. JavaScript, Canvas, Web Audio.">
+  </picture></a>
+  <br><a href="https://tasnimasajid.github.io/ColorBridge/">Play it</a> &nbsp;·&nbsp; <a href="https://github.com/TasnimaSajid/ColorBridge">Code</a>
+</p>
 
 <details>
-<summary>More projects</summary>
+<summary><b>More projects</b></summary>
 
 <br>
 
-**[DROS](https://github.com/TasnimaSajid/DROS)**<br>
-A disaster response planner that ranks incidents and finds the fastest open route across northern Pakistan.<br>
-<sub>C++, SFML</sub>
+<p align="center">
+  <a href="https://github.com/TasnimaSajid/DROS"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-dros-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-dros.svg" width="100%" alt="DROS. Ranks disasters and finds the fastest open road across northern Pakistan. C++, SFML.">
+  </picture></a>
+  <br><a href="https://github.com/TasnimaSajid/DROS">Code</a>
+</p>
 
-**[Art Gallery Management System](https://github.com/TasnimaSajid/Art-Gallery-Management-System)**<br>
-A 17-table relational database for artists, exhibitions, auctions and bookings.<br>
-<sub>SQL Server, T-SQL</sub>
+<p align="center">
+  <a href="https://github.com/TasnimaSajid/Art-Gallery-Management-System"><picture>
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-gallery-mobile.svg">
+    <img src="https://raw.githubusercontent.com/TasnimaSajid/TasnimaSajid/output/project-gallery.svg" width="100%" alt="Art Gallery. A 17-table database for artists, exhibitions, auctions and bookings. SQL Server, T-SQL.">
+  </picture></a>
+  <br><a href="https://github.com/TasnimaSajid/Art-Gallery-Management-System">Code</a>
+</p>
 
 </details>
 
